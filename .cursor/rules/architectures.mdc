@@ -1,0 +1,13 @@
+---
+description: Rules for implementing agent architectures in this repo
+globs: src/agent_arch_evol/architectures/**
+---
+
+When implementing an architecture:
+
+1. Fill all six questions in the module `README.md` (problem, state, topology, router, failure modes, when to upgrade).
+2. Use Agno primitives directly — do not hide control flow behind shared abstractions.
+3. Implement `build()` and `run()` in `run.py`; keep state shapes local to the architecture.
+4. Verify with `uv run arch-run <id> --scenario default` and `uv run pytest`.
+5. Add or update the matching row in `docs/evolution/MATRIX.md` and a test under `tests/evolution/`.
+6. When `Workflow.steps` is non-empty, it will auto-register in AgentOS via `iter_runnable_workflows()`.

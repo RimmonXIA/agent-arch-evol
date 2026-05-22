@@ -1,0 +1,69 @@
+[project]
+name = "agent-arch-evol"
+version = "0.1.0"
+description = "17 agent control-flow architectures implemented manually with Agno"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = [
+    "agno>=2.6,<3",
+    "fastapi>=0.115",
+    "openai>=1.0",
+    "pydantic-settings>=2.0",
+    "python-dotenv>=1.0",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+tools = [
+    "duckduckgo-search>=6.0",
+    "yfinance>=0.2",
+]
+memory = [
+    "lancedb>=0.17",
+]
+graph = [
+    "neo4j>=5.0",
+]
+os = [
+    "agno[os]>=2.6,<3",
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.32",
+]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.24",
+    "ruff>=0.8",
+    "mypy>=1.13",
+]
+
+[project.scripts]
+arch-run = "agent_arch_evol.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/agent_arch_evol"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "live: calls a real LLM (requires OPENAI_API_KEY)",
+    "evolution: architecture gap demonstration (live LLM)",
+]
+addopts = "-m 'not live and not evolution'"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]
+
+[tool.mypy]
+python_version = "3.11"
+warn_return_any = true
+warn_unused_configs = true
+ignore_missing_imports = true
