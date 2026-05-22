@@ -1,32 +1,24 @@
-# Repo layout — two trees
+# Repo layout
 
-This repo has **one learning goal** and **one walled answer key**. Do not mix them.
+Single learning tree — you hand-write everything under `src/my_agent/`.
 
 | Path | Role | Who writes |
 |------|------|------------|
-| [`src/my_agent/`](../src/my_agent/) | **Learning workspace** — your agents grow here | **You** (hand-write) |
-| [`src/my_agent/CURRICULUM.md`](../src/my_agent/CURRICULUM.md) | Executable steps (Do + Verify) | Read; you execute |
-| [`DEMO_ConceptsToLearn.md`](../DEMO_ConceptsToLearn.md) | Concept course (six questions, control flow) | Read |
-| [`docs/evolution/MATRIX.md`](evolution/MATRIX.md) + [`scenarios/evolution.yaml`](../scenarios/evolution.yaml) | Pass signals for pytest | Read; mirror in tests |
-| [`src/agent_arch_evol/architectures/`](../src/agent_arch_evol/architectures/) | **Answer key** — Agno reference implementations | Maintainers; **you** only after Reflect |
-| [`tests/evolution/`](../tests/evolution/) | Answer-key evolution tests | Reference after your tests fail |
-| [`.cursor/`](../.cursor/) | Tutor rules, hooks, skill | Cursor Agent reads |
+| [`src/my_agent/`](../src/my_agent/) | Agents + runtime + design docs | **You** |
+| [`DEMO_ConceptsToLearn.md`](../DEMO_ConceptsToLearn.md) | Concept course | Read |
+| [`docs/evolution/MATRIX.md`](evolution/MATRIX.md) | Capability gaps + pass signals | Read |
+| [`scenarios/gaps.yaml`](../scenarios/gaps.yaml) | Fixture prompts | Read |
+| [`docs/GRADUATION.md`](GRADUATION.md) | Graduation criteria | Read |
+| [`tests/my_agent/`](../tests/my_agent/) | Live pytest templates | Extend as you graduate |
+| [`tests/support/`](../tests/support/) | Shared pass-signal helpers | Read only |
+| [`.cursor/`](../.cursor/) | Tutor rules + hooks | Cursor Agent |
 
-## Naming (MECE)
+## Flow
 
-| Vocabulary | Used in | Example |
-|------------|---------|---------|
-| **Capability** | `src/my_agent/agents/` | `single_shot`, `reflection`, `react` |
-| **arch-run ID** | Answer key + post-Reflect compare | `00`, `01`, … `17` |
+1. `next` → one CURRICULUM step  
+2. Hand-write the file(s)  
+3. Run Verify  
+4. Update `src/my_agent/README.md` **Current step** (Agent must not do this)  
+5. At Step 014+, wire your agent into `tests/my_agent/conftest.py` `AGENT_MODULES`
 
-Capability names go in **your** tree. Numeric arch IDs stay in the answer key — never as `stages/s00_*` folders under `my_agent/`.
-
-## Typical flow
-
-1. `next` → one CURRICULUM step
-2. Hand-write the file(s) for that step
-3. Run Verify command yourself
-4. Update `src/my_agent/README.md` **Current step** (Agent must not do this for you)
-5. After Reflect + fixture failure → optional `arch-run` / `architectures/` compare
-
-See [`src/my_agent/PRINCIPLES.md`](../src/my_agent/PRINCIPLES.md) and appendix in [`CURRICULUM.md`](../src/my_agent/CURRICULUM.md) for capability ↔ arch-run mapping.
+Capability names (`single_shot`, `reflection`, …) are the only folder/module vocabulary in `src/my_agent/`.

@@ -1,7 +1,7 @@
 ---
 name: my-agent-tutor
 description: >-
-  Guides my_agent as AI tutor—one CURRICULUM step, SoTA layout (agents/ not stages/sNN).
+  Guides my_agent as AI tutor—one CURRICULUM step, capability paths only.
   Use when user says next, my_agent, CURRICULUM, review, 卡了, or works under src/my_agent/.
 ---
 

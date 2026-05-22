@@ -13,6 +13,6 @@ Do not Write/Edit/Shell unless `override tutor`:
 - `tests/my_agent/**`
 - `src/my_agent/README.md` (learner owns `Current step`)
 
-**Never suggest** `stages/sNN_*` or `core/run.py` — see `src/my_agent/PRINCIPLES.md#growth`.
+**Never suggest** `core/run.py` — see `src/my_agent/PRINCIPLES.md#growth`.
 
 Allowed: concepts, review ≤20 lines pasted, DEMO/MATRIX pointers.

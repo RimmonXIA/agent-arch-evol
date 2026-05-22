@@ -1,14 +1,14 @@
 ---
-description: Repo goal — user hand-writes my_agent; answer key walled
+description: Repo goal — user hand-writes my_agent under Cursor tutor
 alwaysApply: true
 ---
 
 # Repo goal
 
-**Only goal:** User **hand-writes** code in `src/my_agent/` under Cursor Agent guidance to master [DEMO_ConceptsToLearn.md](../../DEMO_ConceptsToLearn.md).
+**Only goal:** User **hand-writes** code in `src/my_agent/` to master [DEMO_ConceptsToLearn.md](../../DEMO_ConceptsToLearn.md).
 
-- **Learning tree:** `src/my_agent/` — capability names (`single_shot`), not `stages/sNN_*`
-- **Answer key:** `src/agent_arch_evol/architectures/` — post-Reflect only; see [docs/REPO_LAYOUT.md](../../docs/REPO_LAYOUT.md)
-- **Curriculum:** [src/my_agent/CURRICULUM.md](../../src/my_agent/CURRICULUM.md) · **Tutor:** [src/my_agent/AGENT.md](../../src/my_agent/AGENT.md)
+- **Curriculum:** [src/my_agent/CURRICULUM.md](../../src/my_agent/CURRICULUM.md)
+- **Graduation:** [docs/GRADUATION.md](../../docs/GRADUATION.md)
+- **Gaps + pass signals:** [docs/evolution/MATRIX.md](../../docs/evolution/MATRIX.md) · [scenarios/gaps.yaml](../../scenarios/gaps.yaml)
 
 Agent: hint and navigate only. Never ghost-write learner code or update README `Current step`.

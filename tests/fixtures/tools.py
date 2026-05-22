@@ -1,4 +1,4 @@
-"""Mock tools shared by architectures and evolution tests."""
+"""Mock tools for my_agent live tests."""
 
 
 def get_stock_price(symbol: str) -> str:

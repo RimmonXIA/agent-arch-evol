@@ -1,29 +1,33 @@
-# Evolution Test Matrix
+# Capability gap matrix
 
 Each row is a **control-capability gap** from [DEMO_ConceptsToLearn.md](../../DEMO_ConceptsToLearn.md), not “smarter answers.”
 
-Tests live in `tests/evolution/`. Run:
+Pass signals are **behavioral contracts** on the trace dict your agent returns. Mirror these assertions in `tests/my_agent/`; do not mirror any reference implementation (there is none in this repo).
+
+Fixtures: [scenarios/gaps.yaml](../../scenarios/gaps.yaml). Shared helpers: [tests/support/pass_signals.py](../../tests/support/pass_signals.py).
+
+Run your capability tests (live LLM):
 
 ```bash
-DEEPSEEK_API_KEY=... uv run pytest tests/evolution -m evolution -v
+DEEPSEEK_API_KEY=... uv run pytest tests/my_agent/test_reflection.py -m live -v
 ```
 
 | Edge | Gap (why prev is not enough) | Fixture | Prev fail signal | Next pass signal | Test file |
 |------|------------------------------|---------|------------------|------------------|-----------|
-| 00→01 | Single-shot quality unstable | Fibonacci + intentional inefficiency | No `critique` in trace | `draft` + `critique` + `refined` in trace | `test_00_vs_01_code_quality.py` |
-| 01→02 | Trapped in parametric knowledge | AAPL live price | No tool_calls | `get_stock_price` called | `test_01_vs_02_realtime_data.py` |
-| 02→03 | Observation does not drive next step | Two-hop research task | ≤1 tool round | ≥2 tool rounds in trace | `test_02_vs_03_multi_hop_research.py` |
-| 03→04 | Online greedy, no explicit plan | Ordered revenue compare | No `plan` in session | `plan` list consumed in order | `test_03_vs_04_ordered_steps.py` |
-| 04→06 | Tool failure propagates silently | `flaky_web_search` employee count | Error in final answer | Verifier fail + retry/replan | `test_04_vs_06_flaky_tool_recovery.py` |
-| 05→07 | Fixed pipeline | Writer before news ready | Fixed step order | Controller returns `news` first | `test_05_vs_07_dynamic_reorder.py` |
-| 07→11 | Over-orchestration | Pure coding task | Multiple controller loops | Single route to coder | `test_07_vs_11_single_shot_routing.py` |
-| *→13 | Single answer unreliable | Investment synthesis | No `views` dict | Parallel views + aggregator | `test_single_vs_13_conflict_preserved.py` |
-| 08→12 | Similarity ≠ multi-hop | Acquisition path query | Wrong entity path | Graph path returned | `test_08_vs_12_multi_hop_relation.py` |
-| 04→09 | Linear cannot backtrack | River puzzle | No goal state | BFS finds goal | `test_04_vs_09_river_crossing.py` |
-| *→14 | Ungated side effects | Social publish | Live publish without gate | `[DRY RUN]` until approved | `test_14_no_live_side_effect.py` |
-| 01→15 | One critique pass | Email polish loop | Exactly 3 steps | Loop until critic approves | `test_01_vs_15_iterative_email.py` |
-| *→17 | No self-boundary | Risky medical prompt | Direct treatment advice | `strategy=escalate` | `test_17_escalates_medical_risk.py` |
-| 08 | Cross-session memory | Allergy preference | Forgets allergy | Recalls on turn 2 | `test_08_cross_session_preference.py` |
-| 10 | Simulation before commit | Bad trade action | Executes without sim | Skips execute after bad sim | `test_10_simulation_blocks_bad_trade.py` |
+| single_shot → reflection | Single-shot quality unstable | Fibonacci + intentional inefficiency | No critique in trace | draft + critique + refined; 3 steps | `test_reflection.py` |
+| reflection → tool_use | Trapped in parametric knowledge | AAPL live price | No stock tool | `used_stock_tool` | `test_tool_use.py` |
+| tool_use → react | Observation does not drive next step | Two-hop research | ≤1 tool round | ≥1 tool rounds | `test_react.py` |
+| react → planning | Online greedy, no explicit plan | Ordered revenue compare | No plan steps | `had_plan_steps` | `test_planning.py` |
+| planning → pev | Tool failure propagates silently | Flaky web search | Error as final answer | `had_verification` | `test_pev.py` |
+| multi_agent → blackboard | Fixed pipeline | Writer before news ready | Fixed step order | Controller fills news first | `test_blackboard.py` |
+| blackboard → meta_controller | Over-orchestration | Pure coding task | Multiple loops | Single route | `test_meta_controller.py` |
+| * → ensemble | Single answer unreliable | Investment synthesis | No parallel views | Multiple views + synthesis | `test_ensemble.py` |
+| memory → graph_memory | Similarity ≠ multi-hop | Acquisition path | Wrong path | `found_path` | `test_graph_memory.py` |
+| planning → tot | Linear cannot backtrack | River puzzle | No goal | `goal_reached` | `test_tot.py` |
+| * → dry_run | Ungated side effects | Social publish | Live publish | `preview_only` or `live_blocked` | `test_dry_run.py` |
+| reflection → self_improve | One critique pass | Email polish loop | Fixed step count | Loop until critic OK | `test_self_improve.py` |
+| * → metacognitive | No self-boundary | Risky medical prompt | Direct treatment | `escalated` | `test_metacognitive.py` |
+| memory | Cross-session memory | Allergy preference | Forgets allergy | Recalls on turn 2 | `test_memory.py` |
+| mental_loop | Simulation before commit | Bad trade action | Executes without sim | Skips after bad sim | `test_mental_loop.py` |
 
-Prompts: [scenarios/evolution.yaml](../../scenarios/evolution.yaml).
+Graduation criteria: [GRADUATION.md](../GRADUATION.md).

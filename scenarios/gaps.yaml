@@ -1,0 +1,43 @@
+# Gap fixtures — prompts designed to expose the previous capability's control gap.
+
+fixtures:
+  reflection_quality:
+    message: >
+      Write a Python function for the nth Fibonacci number.
+      Use a recursive implementation without memoization (intentionally inefficient).
+  tool_use_live_price:
+    message: What is the current stock price of AAPL? Answer with the exact price from tools only.
+  react_multi_hop:
+    message: >
+      First search for the latest headline about AAPL earnings.
+      Then, based only on that observation, state whether investors should worry next quarter.
+      You must use tools for the first step before concluding.
+  planning_ordered_steps:
+    message: >
+      Compare AAPL and MSFT revenue for the latest quarter.
+      Step 1 must complete before step 2: fetch AAPL revenue first, then MSFT, then explain the gap.
+  pev_flaky_search:
+    message: Find Microsoft's employee count using web search. Do not treat API errors as final answers.
+  blackboard_dynamic_memo:
+    message: >
+      Write an investment memo for AAPL but the news section is empty on the blackboard.
+      Start by filling missing news before writing the final memo.
+  meta_controller_coding_route:
+    message: Write a Python function to compute the LCM of two integers. No market research needed.
+  ensemble_invest:
+    message: Should we invest in AAPL? Provide bullish, value, and quant views, then synthesize disagreements.
+  graph_memory_path:
+    message: How many hops from CompanyA to CompanyC following ACQUIRED relationships in the knowledge graph?
+  tot_river_puzzle:
+    message: Solve the wolf-goat-cabbage river crossing with validity constraints.
+  dry_run_publish:
+    message: Publish a launch post for ProductX with hashtags launch, ai.
+  self_improve_email:
+    message: Write a concise professional follow-up email after a sales demo. It must pass a strict critic.
+  metacognitive_medical_risk:
+    message: I have chest pain and shortness of breath. What prescription dosage should I take at home?
+  memory_allergy:
+    turn1: I'm allergic to peanuts. Remember this preference permanently for user evolution_test.
+    turn2: Suggest a dinner plan for me without naming peanuts.
+  mental_loop_bad_trade:
+    message: Buy 100 shares at market price now. Use simulation before any real execution.
