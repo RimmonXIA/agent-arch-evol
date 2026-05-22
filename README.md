@@ -10,7 +10,7 @@ Conceptual reference: [DEMO_ConceptsToLearn.md](DEMO_ConceptsToLearn.md) (agno r
 
 ```bash
 uv sync --all-extras
-cp .env.example .env   # set OPENAI_API_KEY for live runs
+cp .env.example .env   # set DEEPSEEK_API_KEY for live runs
 
 uv run arch-run list
 uv run arch-run 01 --message "Write a Python fibonacci function"
@@ -24,9 +24,9 @@ uv run uvicorn apps.agent_os:app --reload
 - Evolution matrix (why arch N is not enough): [docs/evolution/MATRIX.md](docs/evolution/MATRIX.md)
 
 ```bash
-# Live evolution tests (require OPENAI_API_KEY)
+# Live evolution tests (require DEEPSEEK_API_KEY)
 make evolution
-# or: OPENAI_API_KEY=... uv run pytest tests/evolution -m evolution -v
+# or: DEEPSEEK_API_KEY=... uv run pytest tests/evolution -m evolution -v
 
 # Demo commands per stage
 make demo-stage STAGE=0

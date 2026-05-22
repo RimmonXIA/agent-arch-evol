@@ -21,10 +21,10 @@ def pytest_configure(config):
 
 
 @pytest.fixture(scope="session")
-def openai_api_key() -> str:
-    key = os.getenv("OPENAI_API_KEY", "").strip()
+def llm_api_key() -> str:
+    key = os.getenv("DEEPSEEK_API_KEY", "").strip()
     if not key:
-        pytest.skip("OPENAI_API_KEY required for evolution tests")
+        pytest.skip("DEEPSEEK_API_KEY required for evolution tests")
     return key
 
 
@@ -36,7 +36,7 @@ def evolution_prompts() -> dict:
 
 
 @pytest.fixture
-def run_live(openai_api_key):
+def run_live(llm_api_key):
     def _run(arch_id: str, message: str, **kwargs):
         result = run_arch(arch_id, message, **kwargs)
         if result.error:
@@ -50,7 +50,7 @@ def run_live(openai_api_key):
 
 
 @pytest.fixture
-def run_fixture(openai_api_key):
+def run_fixture(llm_api_key):
     def _run(arch_id: str, fixture_id: str, **kwargs):
         result = run_evolution_fixture(arch_id, fixture_id, **kwargs)
         if result.error:

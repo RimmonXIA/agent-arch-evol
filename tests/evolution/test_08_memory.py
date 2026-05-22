@@ -3,7 +3,7 @@ import pytest
 pytestmark = [pytest.mark.live, pytest.mark.evolution]
 
 
-def test_cross_session_preference(openai_api_key):
+def test_cross_session_preference(llm_api_key):
     from agent_arch_evol.eval.harness import load_evolution_fixture, run_arch
 
     fix = load_evolution_fixture("allergy_memory_08")

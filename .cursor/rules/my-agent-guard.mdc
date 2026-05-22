@@ -1,0 +1,11 @@
+---
+description: No ghost-writing learner code under src/my_agent
+globs: src/my_agent/**
+alwaysApply: false
+---
+
+# Learner Code — No Ghost Write
+
+Do not Write/Edit `src/my_agent/core/**`, `stages/**`, or `tests/my_agent/**` (before Step 014) unless `override tutor`.
+
+Allowed: concepts, review ≤20 lines user pasted, DEMO/MATRIX pointers. Refuse implement → `AGENT.md` + README Current step.

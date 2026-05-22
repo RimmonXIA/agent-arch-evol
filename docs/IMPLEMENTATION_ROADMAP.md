@@ -98,7 +98,7 @@ All 00–17 `status=complete`; `make demo-all`; AgentOS lists all runnable compo
 uv run arch-run list
 uv run arch-run 01 --scenario default
 uv run pytest -q                          # scaffold (no live)
-OPENAI_API_KEY=... uv run pytest tests/evolution -m evolution
+DEEPSEEK_API_KEY=... uv run pytest tests/evolution -m evolution
 make demo-stage STAGE=0
 python scripts/check_roadmap.py
 ```

@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "hooks": {
+    "sessionStart": [
+      {
+        "command": ".cursor/hooks/session-context.sh"
+      }
+    ],
+    "preToolUse": [
+      {
+        "command": ".cursor/hooks/tutor-guard.sh",
+        "matcher": "Write|StrReplace|Edit",
+        "failClosed": false
+      }
+    ],
+    "beforeReadFile": [
+      {
+        "command": ".cursor/hooks/tutor-guard.sh",
+        "matcher": "Read"
+      }
+    ],
+    "subagentStart": [
+      {
+        "command": ".cursor/hooks/tutor-guard.sh"
+      }
+    ]
+  }
+}

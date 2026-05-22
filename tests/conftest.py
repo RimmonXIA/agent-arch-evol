@@ -9,7 +9,7 @@ load_dotenv(ROOT / ".env")
 
 
 def pytest_configure(config):
-    config.addinivalue_line("markers", "live: calls a real LLM (requires OPENAI_API_KEY)")
+    config.addinivalue_line("markers", "live: calls a real LLM (requires DEEPSEEK_API_KEY)")
 
 
 def pytest_collection_modifyitems(config, items):
@@ -22,5 +22,5 @@ def pytest_collection_modifyitems(config, items):
 
 
 @pytest.fixture
-def has_openai_key() -> bool:
-    return bool(os.getenv("OPENAI_API_KEY"))
+def has_llm_api_key() -> bool:
+    return bool(os.getenv("DEEPSEEK_API_KEY"))

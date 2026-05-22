@@ -16,8 +16,8 @@ class Settings(BaseSettings):
         extra="ignore",
     )
 
-    openai_api_key: str | None = None
-    agno_default_model: str = "gpt-4o-mini"
+    deepseek_api_key: str | None = None
+    agno_default_model: str = "deepseek-v4-flash"
     tmp_dir: Path = TMP_DIR
     data_dir: Path = DATA_DIR
     memory_db_path: Path = TMP_DIR / "memory.db"

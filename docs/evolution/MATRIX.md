@@ -5,7 +5,7 @@ Each row is a **control-capability gap** from [DEMO_ConceptsToLearn.md](../../DE
 Tests live in `tests/evolution/`. Run:
 
 ```bash
-OPENAI_API_KEY=... uv run pytest tests/evolution -m evolution -v
+DEEPSEEK_API_KEY=... uv run pytest tests/evolution -m evolution -v
 ```
 
 | Edge | Gap (why prev is not enough) | Fixture | Prev fail signal | Next pass signal | Test file |

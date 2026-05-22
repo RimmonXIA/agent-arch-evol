@@ -50,7 +50,7 @@ packages = ["src/agent_arch_evol"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 markers = [
-    "live: calls a real LLM (requires OPENAI_API_KEY)",
+    "live: calls a real LLM (requires DEEPSEEK_API_KEY)",
     "evolution: architecture gap demonstration (live LLM)",
 ]
 addopts = "-m 'not live and not evolution'"

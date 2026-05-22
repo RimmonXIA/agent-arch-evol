@@ -18,7 +18,7 @@ def test_complete_arch_run_returns_result(entry):
     if entry.id in ("09", "16"):
         result = module.run("smoke")
     else:
-        pytest.importorskip("os").environ.get("OPENAI_API_KEY") or pytest.skip("no API key")
+        pytest.importorskip("os").environ.get("DEEPSEEK_API_KEY") or pytest.skip("no API key")
         result = module.run("Reply with one word: ok.")
     assert result is not None
 
