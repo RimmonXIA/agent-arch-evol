@@ -1,24 +1,23 @@
 # my_agent 可执行课表
 
-> 当前 Step 见 [README.md](./README.md)（唯一进度指针）。原则见 [PRINCIPLES.md](./PRINCIPLES.md)。Agent 见 [AGENT.md](./AGENT.md)。
+> 当前 Step 见 [README.md](./README.md)。原则 [PRINCIPLES.md](./PRINCIPLES.md)。代码怎么长 [PRINCIPLES#growth](./PRINCIPLES.md#growth)。Agent [AGENT.md](./AGENT.md)。
 
 ## 如何使用
 
 1. 读 README `Current step`
-2. 完成 **Do** → 跑 **Verify** → 更新 README Log 与 step 号
-3. 卡住 ≥30min → REFLECT → 问 Agent L1/L2
+2. **Do** → **Verify** → 更新 README
+3. 卡住 ≥30min → `docs/reflect/` 或问 Agent
 
-**每 Step 字段：** Do / Write / Verify / Done when / Unlock  
-**禁止：** 一步写两文件；读 DEMO 与写代码合并。
+**禁止：** 一步两文件；用 `sNN_*` / `stages/` 路径（见 [PRINCIPLES#growth](./PRINCIPLES.md#growth)）。
 
 ## 进度总览
 
-| Phase | Steps | 内容 |
-|-------|-------|------|
-| Bootstrap | 001–008 | llm、s00 |
-| M0 Core | 009–015 | messages、trace、tools、pytest、pyproject |
-| s01–s04 | 016–036 | reflection → planning |
-| 高级 Stage | 037–091 | 见 [Stage 索引表](#stage-索引表-037091) + [STAGE_TEMPLATE.md](./STAGE_TEMPLATE.md) |
+| Phase | Steps | Capability / 内容 |
+|-------|-------|-------------------|
+| Bootstrap | 001–008 | llm、single_shot |
+| M0 Core | 009–015 | runtime、pytest、registry |
+| M2–M5 | 016–036 | reflection → planning |
+| 高级 | 037–091 | [Capability 索引表](#capability-索引表-037091) |
 | 综合 | 092–094 | LESSONS、topology、决策树 |
 
 ---
@@ -27,68 +26,61 @@
 
 ### Step 001 — 写学习目标 ✅
 
-- **Do:** 创建 `README.md`，写学习目标
-- **Write:** `src/my_agent/README.md`
+- **Write:** `README.md`
 - **Verify:** `test -f src/my_agent/README.md && echo PASS`
-- **Done when:** 文件存在且含 Goal
 - **Unlock:** Step 002
 
 ### Step 002 — 读六个问题 + MATRIX 00→01 ✅
 
-- **Do:** 读六个问题框架与 00→01 gap
-- **Read:** [`DEMO_ConceptsToLearn.md`](../../DEMO_ConceptsToLearn.md) L35–44；[`MATRIX.md`](../../docs/evolution/MATRIX.md) 00→01 行
-- **Verify:** 能口述 baseline 缺什么、reflection 新增什么 state
+- **Read:** DEMO L35–44；[MATRIX](../../docs/evolution/MATRIX.md) 00→01
+- **Verify:** 能口述 single_shot vs reflection 的 state 差
 - **Unlock:** Step 003
 
-### Step 003 — 画 s00/s01 topology + state ✅
+### Step 003 — 画 topology + state ✅
 
-- **Do:** 画 s00、s01 的 topology 与 state
-- **Write:** `src/my_agent/notes/state.md`
+- **Write:** `notes/state.md`（single_shot `{final}`；reflection `{draft,critique,refined}`）
 - **Verify:** `test -f src/my_agent/notes/state.md && echo PASS`
-- **Done when:** s00 `{final}`；s01 `{draft, critique, refined}`
 - **Unlock:** Step 004
 
-### Step 004 — 手写 core/llm.py ✅
+### Step 004 — core/llm.py ✅
 
-- **Do:** `chat(message: str) -> str`，一次 live API
-- **Write:** `src/my_agent/core/llm.py`
+- **Write:** `core/llm.py`
 - **Verify:** `uv run python src/my_agent/core/llm.py`
 - **Unlock:** Step 005
 
-### Step 005 — 手写 s00/run.py ⬅ CURRENT
+### Step 005 — agents/single_shot.py ⬅ CURRENT
 
-- **Do:** `run(message)` 只调用 `chat()` **一次**，返回 trace dict
-- **Write:** `src/my_agent/stages/s00_baseline/run.py`
+- **Do:** `run(message)` 只调用 `chat()` 一次，返回 trace dict
+- **Write:** `agents/single_shot.py`（**不要**写 `core/run.py`）
+<!-- learner-only: tutor must not quote assertion keys in chat -->
 - **Verify:**
   ```bash
   cd /home/ray/Storage/codes/agent-arch-evol
-  PYTHONPATH=src uv run python -c "
-  from my_agent.stages.s00_baseline.run import run
+  uv run python -c "
+  from my_agent.agents.single_shot import run
   r = run('say ok')
   assert r['has_critique'] is False
   assert r['steps_executed'] == 1
   print('PASS', r)
   "
   ```
-- **Done when:** `text`, `has_critique=False`, `steps_executed=1`
+- **Done when:** trace 满足 Step 005 Verify（见上命令）
 - **Unlock:** Step 006
 
-### Step 006 — s00 DESIGN.md
+### Step 006 — design single_shot
 
-- **Do:** retroactive 填六个问题（Bootstrap 特例）
-- **Write:** `src/my_agent/stages/s00_baseline/DESIGN.md`
-- **Read:** DEMO L35–44
+- **Write:** `docs/design/single_shot.md`（六个问题，Bootstrap 特例）
 - **Unlock:** Step 007
 
-### Step 007 — s00 REFLECT.md
+### Step 007 — reflect single_shot
 
-- **Write:** `src/my_agent/stages/s00_baseline/REFLECT.md`（四段模板见 PRINCIPLES）
+- **Write:** `docs/reflect/single_shot.md`
 - **Unlock:** Step 008
 
 ### Step 008 — 对照 arch-run 00
 
 - **Verify:** `DEEPSEEK_API_KEY=... uv run arch-run 00 --scenario default`
-- **Done when:** REFLECT 含与 arch-run 00 差异
+- **Done when:** reflect 含与 arch-run 差异
 - **Unlock:** Step 009
 
 ---
@@ -98,7 +90,7 @@
 ### Step 009 — core 包结构
 
 - **Write:** `core/__init__.py`, `core/messages.py`
-- **Verify:** `PYTHONPATH=src uv run python -c "from my_agent.core import messages; print('PASS')"`
+- **Verify:** `uv run python -c "from my_agent.core import messages; print('PASS')"`
 - **Unlock:** Step 010
 
 ### Step 010 — message helpers
@@ -108,116 +100,133 @@
 
 ### Step 011 — trace dataclass
 
-- **Write:** `core/trace.py` with `to_dict()`
+- **Write:** `core/trace.py`
 - **Unlock:** Step 012
 
 ### Step 012 — llm 接受 messages 列表
 
 - **Write:** refactor `core/llm.py`
-- **Verify:** `uv run python src/my_agent/core/llm.py`
 - **Unlock:** Step 013
 
 ### Step 013 — mock tool schema
 
-- **Write:** `core/tools.py`（如 `get_stock_price`）
+- **Write:** `core/tools.py`
 - **Unlock:** Step 014
 
-### Step 014 — tests/my_agent live smoke
+### Step 014 — tests/my_agent
 
-- **Do:** 创建 conftest + test_llm_live（规范见 [STAGE_TEMPLATE.md § Test harness](./STAGE_TEMPLATE.md#test-harnessstep-014-实施)）
-- **Write:** `tests/my_agent/conftest.py`, `tests/my_agent/test_llm_live.py`
+- **Do:** 手写 `tests/my_agent/conftest.py`（test harness）+ `test_llm_live.py`
+- **Write:** `tests/my_agent/conftest.py` — 骨架（须自己补全逻辑）:
+
+```python
+# ROOT = repo root (parents[2] from this file)
+# load_dotenv(ROOT / ".env")
+
+# AGENT_MODULES: capability str -> import path (Step 015+ 可迁 registry)
+#   "single_shot" -> "my_agent.agents.single_shot"
+#   随 capability 毕业逐个追加
+
+# @pytest.fixture(scope="session") llm_api_key — skip if no DEEPSEEK_API_KEY
+
+# @pytest.fixture evolution_prompts — load scenarios/evolution.yaml fixtures
+
+# @pytest.fixture run_agent(capability, fixture_id) -> mod.run(message)
+#   importlib.import_module; message from fixture id
+```
+
+- **断言：** mirror evolution pass signal，不 mirror 实现
+<!-- learner-only: tutor must not quote assertion keys in chat -->
 - **Verify:** `DEEPSEEK_API_KEY=... uv run pytest tests/my_agent/test_llm_live.py -m live -v`
 - **Unlock:** Step 015
 
-### Step 015 — 注册 my_agent 包
+### Step 015 — registry + pyproject
 
-- **Write:** `pyproject.toml`
-- **Verify:** `uv run python -c "from my_agent.core.llm import chat; print('import ok')"`
+- **Write:** `registry.py`（`AGENTS` 含 `single_shot`）+ `pyproject.toml`；conftest 改调 `registry.run_agent`
+- **Verify:** `uv run python -c "from my_agent.registry import run_agent; print('import ok')"`
 - **Unlock:** Step 016
 
 ---
 
-## Phase M2 — s01 Reflection（016–020）
+## Phase M2 — reflection（016–020）
 
-Stage 016–020 按 [STAGE_TEMPLATE.md](./STAGE_TEMPLATE.md) 五循环；字段如下。
+按 [PRINCIPLES §Capability 循环](./PRINCIPLES.md#capability-循环)；Step 018 起用 **包** `agents/reflection/`（见 [PRINCIPLES#growth](./PRINCIPLES.md#growth)）。
 
-### Step 016 — Read s01
+### Step 016 — Read
 
-- **Read:** DEMO L119–222；MATRIX 00→01；fixture `code_quality_00_01`
-- **Done when:** pass = `draft`+`critique`+`refined`, `steps_executed==3`
+- **Read:** DEMO L119–222；MATRIX 00→01；`code_quality_00_01`
 - **Unlock:** Step 017
 
-### Step 017 — Design s01
+### Step 017 — Design
 
-- **Write:** `stages/s01_reflection/DESIGN.md`
+- **Write:** `docs/design/reflection.md`
 - **Unlock:** Step 018
 
-### Step 018 — Implement s01/run.py
+### Step 018 — Implement
 
-- **Write:** `stages/s01_reflection/run.py`（三步 pipeline，session_state dict）
+- **Write:** `agents/reflection/__init__.py`, `agents/reflection/run.py`（三步 pipeline）
 - **Unlock:** Step 019
 
-### Step 019 — Verify s01
+### Step 019 — Verify
 
-- **Write:** `tests/my_agent/test_s01_vs_s00_code_quality.py`
-- **Verify:** `DEEPSEEK_API_KEY=... uv run pytest tests/my_agent/test_s01_vs_s00_code_quality.py -m live -v`
+- **Write:** `tests/my_agent/test_reflection.py`
+- **Verify:** `DEEPSEEK_API_KEY=... uv run pytest tests/my_agent/test_reflection.py -m live -v`
 - **Unlock:** Step 020
 
-### Step 020 — Reflect s01
+### Step 020 — Reflect
 
-- **Write:** `stages/s01_reflection/REFLECT.md`；至少一次失败再 pass；然后可看 `architectures/01_*`
+- **Write:** `docs/reflect/reflection.md`；至少一次失败；然后可看 `architectures/01_*`
 - **Unlock:** Step 021
 
 ---
 
-## Phase M3 — s02 Tool Use（021–025）
+## Phase M3 — tool_use（021–025）
 
-### Step 021 — Read | **Read:** DEMO L224–285, MATRIX 01→02, `realtime_price_01_02` | pass: `used_stock_tool`
-### Step 022 — Design | **Write:** `stages/s02_tool_use/DESIGN.md`
-### Step 023 — Implement | **Write:** `stages/s02_tool_use/run.py`
-### Step 024 — Verify | **Write:** `tests/my_agent/test_s02_tool_use.py` · mirror `test_01_vs_02_realtime_data.py`
-### Step 025 — Reflect | **Write:** `stages/s02_tool_use/REFLECT.md` → Step 026
+### Step 021 — Read | DEMO L224–285, MATRIX 01→02, `realtime_price_01_02`
+### Step 022 — Design | `docs/design/tool_use.md`
+### Step 023 — Implement | `agents/tool_use.py`
+### Step 024 — Verify | `tests/my_agent/test_tool_use.py`
+### Step 025 — Reflect | `docs/reflect/tool_use.md` → Step 026
 
 ---
 
-## Phase M4 — s03 ReAct（026–030）
+## Phase M4 — react（026–030）
 
 ### Step 026 — Read | DEMO L286–348, MATRIX 02→03, `multi_hop_research_02_03`
-### Step 027 — Design | `stages/s03_react/DESIGN.md` — while 终止 + max_iterations
-### Step 028 — Implement | 先写「只执行第一个 tool_call」错误版，再修 · `run.py`, `core/loop.py`
-### Step 029 — Verify | `tests/my_agent/test_s03_react.py` · mirror `test_02_vs_03_multi_hop.py`
-### Step 030 — Reflect | `stages/s03_react/REFLECT.md` → Step 031
+### Step 027 — Design | `docs/design/react.md`
+### Step 028 — Implement | `agents/react.py` + `core/loop.py`（先写错误版再修）
+### Step 029 — Verify | `tests/my_agent/test_react.py`
+### Step 030 — Reflect | `docs/reflect/react.md` → Step 031
 
 ---
 
-## Phase M5 — s04 Planning（031–036）
+## Phase M5 — planning（031–036）
 
-### Step 031 — Read | DEMO L349–448, MATRIX 03→04, `ordered_revenue_03_04` | pass: plan 按序消费
-### Step 032 — Design | `stages/s04_planning/DESIGN.md`
-### Step 033 — Implement | `stages/s04_planning/run.py`
-### Step 034 — Verify | `tests/my_agent/test_s04_planning.py` · `had_plan_steps is True`
-### Step 035 — Reflect | REFLECT 含「若加 verifier loop 还要哪些 Python 结构」
-### Step 036 — 对照 arch-run 04 | `uv run arch-run 04 --scenario default` → Step 037
+### Step 031 — Read | DEMO L349–448, MATRIX 03→04, `ordered_revenue_03_04`
+### Step 032 — Design | `docs/design/planning.md`
+### Step 033 — Implement | `agents/planning/` 包（planner + executor）
+### Step 034 — Verify | `tests/my_agent/test_planning.py`
+### Step 035 — Reflect | `docs/reflect/planning.md` — 含 Agno 切换前结构反思
+### Step 036 — arch-run 04 | `uv run arch-run 04 --scenario default` → Step 037
 
 ---
 
-## Stage 索引表（037–091）
+## Capability 索引表（037–091）
 
-到达某 stage 时，在 CURRICULUM 展开为 5 步（Read/Design/Implement/Verify/Reflect），模板见 [STAGE_TEMPLATE.md](./STAGE_TEMPLATE.md)。Step 编号 = 表中范围。
+展开为 [PRINCIPLES §Capability 循环](./PRINCIPLES.md#capability-循环) 五步法。Pass signal 见 [附录](#附录capability--evolution) + [MATRIX](../../docs/evolution/MATRIX.md)。
 
-| Steps | Stage | DEMO 章节 | Fixture / Test | Pass signal |
-|-------|-------|-----------|----------------|-------------|
-| 037–041 | Agno s04 bridge | L48–94 | 与手写 s04 同 fixture | plan 消费顺序一致；`notes/agno_bridge.md` |
-| 042–046 | s06 PEV | L449–578 | `flaky_employee_04_06` / `test_04_vs_06_flaky_tool.py` | verifier fail + replan |
-| 047–051 | s07 Blackboard | L665–761 | `dynamic_memo_05_07` / `test_05_vs_07_dynamic_reorder.py` | controller 先 `news` |
-| 052–056 | s11 Meta-Controller | L762–828 | `coding_route_07_11` / `test_07_vs_11_single_shot_routing.py` | single route |
-| 057–061 | s13 Ensemble | L829–891 | `invest_ensemble_13` / `test_single_vs_13_conflict_preserved.py` | parallel `views` |
-| 062–066 | s08 Memory | L892–971 | `allergy_memory_08` / `test_08_memory.py` | turn 2  recall |
-| 067–071 | s12 Graph | L972–1044 | `graph_path_08_12` / `test_08_vs_12_graph.py` | graph path |
-| 072–076 | s09 ToT | L1045–1101 | `river_puzzle_09` / `test_04_vs_09_river.py` | BFS goal（建议 Minimal） |
-| 077–081 | s14 Dry-Run | L1159+ | `publish_gate_14` / `test_14_dry_run.py` | `[DRY RUN]` until approved |
-| 082–086 | s15 Self-Improve | L1275+ | `email_loop_01_15` | loop until critic OK |
-| 087–091 | s17 Metacognitive | L1214+ | `medical_risk_17` / `test_17_metacognitive.py` | `strategy=escalate` |
+| Steps | Capability | DEMO | Fixture / Test |
+|-------|------------|------|----------------|
+| 037–041 | planning_agno | L48–94 | 同 planning fixture |
+| 042–046 | pev | L449–578 | `flaky_employee_04_06` |
+| 047–051 | blackboard | L665–761 | `dynamic_memo_05_07` |
+| 052–056 | meta_controller | L762–828 | `coding_route_07_11` |
+| 057–061 | ensemble | L829–891 | `invest_ensemble_13` |
+| 062–066 | memory | L892–971 | `allergy_memory_08` |
+| 067–071 | graph_memory | L972–1044 | `graph_path_08_12` |
+| 072–076 | tot | L1045–1101 | `river_puzzle_09` |
+| 077–081 | dry_run | L1159+ | `publish_gate_14` |
+| 082–086 | self_improve | L1275+ | `email_loop_01_15` |
+| 087–091 | metacognitive | L1214+ | `medical_risk_17` |
 
 ---
 
@@ -225,24 +234,49 @@ Stage 016–020 按 [STAGE_TEMPLATE.md](./STAGE_TEMPLATE.md) 五循环；字段�
 
 ### Step 092 — LESSONS.md
 
-- **Write:** `src/my_agent/LESSONS.md` — Minimal vs Agno 边界（≥3 条）
+- **Write:** `LESSONS.md` — Minimal vs Agno（≥3 条）
 - **Unlock:** Step 093
 
 ### Step 093 — TOPOLOGY.md
 
-- **Write:** 00→17 每条边的 state/router 增量
+- **Write:** capability 演进图（非 NN 编号文件夹）
 - **Unlock:** Step 094
 
 ### Step 094 — DECISION_TREE.md
 
-- **Write:** 「何时升级 architecture」决策树
-- **Done when:** 含 single-shot → PEV → Meta-Controller 分支
+- **Write:** 何时升级 architecture 决策树
 
 ---
 
 ## 毕业标准
 
-- 每 stage：DESIGN + run + REFLECT + pytest mirror
-- 每 stage：**至少一次** fixture 失败后再 pass
-- answer key 仅在 REFLECT 后
-- 可选对照：`DEEPSEEK_API_KEY=... uv run pytest tests/evolution -m evolution -v`
+- 每 capability：`docs/design` + agent 代码 + `docs/reflect` + pytest
+- 至少一次 fixture 失败后再 pass
+- answer key 仅在 reflect 后
+
+---
+
+## 附录：Capability ↔ Evolution
+
+**只用于** 毕业评测与 `arch-run` 对照。代码目录用 **capability 名**，不用 `sNN_*`。
+
+| Capability | 代码路径（生长阶段） | arch-run | MATRIX edge | my_agent 测试（示例） |
+|------------|---------------------|----------|-------------|----------------------|
+| `single_shot` | `agents/single_shot.py` | 00 | (baseline) | inline Step 005 |
+| `reflection` | `agents/reflection/` | 01 | 00→01 | `test_reflection.py` |
+| `tool_use` | `agents/tool_use.py` | 02 | 01→02 | `test_tool_use.py` |
+| `react` | `agents/react.py` | 03 | 02→03 | `test_react.py` |
+| `planning` | `agents/planning/` | 04 | 03→04 | `test_planning.py` |
+| `planning_agno` | `agents/planning_agno/` | 04 | — | 与手写 planning 行为对比 |
+| `pev` | `agents/pev/` | 06 | 04→06 | `test_pev.py` |
+| `blackboard` | `agents/blackboard/` | 07 | 05→07 | `test_blackboard.py` |
+| `meta_controller` | `agents/meta_controller/` | 11 | 07→11 | `test_meta_controller.py` |
+| `ensemble` | `agents/ensemble/` | 13 | *→13 | `test_ensemble.py` |
+| `memory` | `agents/memory/` | 08 | 08 | `test_memory.py` |
+| `graph_memory` | `agents/graph_memory/` | 12 | 08→12 | `test_graph_memory.py` |
+| `tot` | `agents/tot/` | 09 | 04→09 | `test_tot.py` |
+| `dry_run` | `agents/dry_run/` | 14 | *→14 | `test_dry_run.py` |
+| `self_improve` | `agents/self_improve/` | 15 | 01→15 | `test_self_improve.py` |
+| `metacognitive` | `agents/metacognitive/` | 17 | *→17 | `test_metacognitive.py` |
+
+Pass signal 详见 [`docs/evolution/MATRIX.md`](../../docs/evolution/MATRIX.md)。

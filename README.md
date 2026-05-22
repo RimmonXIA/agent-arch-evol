@@ -1,41 +1,48 @@
 # agent-arch-evol
 
-Manual implementations of **17 agent control-flow architectures** using [Agno](https://github.com/agno-agi/agno) and [uv](https://docs.astral.sh/uv/).
+**Goal:** Learn agent control-flow by **hand-writing code** under Cursor Agent guidance — master everything in [DEMO_ConceptsToLearn.md](DEMO_ConceptsToLearn.md).
 
-Conceptual reference: [DEMO_ConceptsToLearn.md](DEMO_ConceptsToLearn.md) (agno rewrite of [all-agentic-architectures](https://github.com/FareedKhan-dev/all-agentic-architectures)).
+## Start here (learn-by-doing)
 
-> `DESIGNER.md` is an unrelated draft (Cursor-Native AI-Tutor) and is not part of this repo's runtime.
+1. Open [`src/my_agent/README.md`](src/my_agent/README.md) → note **Current step**
+2. Say **`next`** to the Cursor Agent → get one **Do + Verify** (no ghost code)
+3. Hand-write the file yourself → run Verify → update README progress
 
-## Quick start
+Curriculum: [`src/my_agent/CURRICULUM.md`](src/my_agent/CURRICULUM.md) · Principles: [`src/my_agent/PRINCIPLES.md`](src/my_agent/PRINCIPLES.md)
+
+Repo layout (two trees): [`docs/REPO_LAYOUT.md`](docs/REPO_LAYOUT.md)
+
+## Quick setup
 
 ```bash
 uv sync --all-extras
 cp .env.example .env   # set DEEPSEEK_API_KEY for live runs
-
-uv run arch-run list
-uv run arch-run 01 --message "Write a Python fibonacci function"
-uv run pytest -q
-uv run uvicorn apps.agent_os:app --reload
 ```
-
-## Roadmap and evolution tests
-
-- Implementation plan: [docs/IMPLEMENTATION_ROADMAP.md](docs/IMPLEMENTATION_ROADMAP.md)
-- Evolution matrix (why arch N is not enough): [docs/evolution/MATRIX.md](docs/evolution/MATRIX.md)
 
 ```bash
-# Live evolution tests (require DEEPSEEK_API_KEY)
-make evolution
-# or: DEEPSEEK_API_KEY=... uv run pytest tests/evolution -m evolution -v
-
-# Demo commands per stage
-make demo-stage STAGE=0
-make demo-all
+# Example: run your agent after Step 005
+uv run python -c "from my_agent.core.llm import chat; print(chat('hi')[:40])"
 ```
 
-CI: default `pytest` skips `live` and `evolution`. Run evolution in nightly job with API key.
+---
 
-## Architectures
+## Answer key (maintainers / post-Reflect only)
+
+> **Do not copy** `src/agent_arch_evol/architectures/` into `src/my_agent/`. Your code uses **capability names** (`single_shot`, `reflection`), not `00_baseline` folder names. Open answer key only after `docs/reflect/{capability}.md` + at least one fixture failure.
+
+Reference implementations of **18 agent control-flow architectures** (Agno). Conceptual source: [DEMO_ConceptsToLearn.md](DEMO_ConceptsToLearn.md).
+
+- Maintainer roadmap: [docs/IMPLEMENTATION_ROADMAP.md](docs/IMPLEMENTATION_ROADMAP.md)
+- Evolution matrix (control-flow gaps): [docs/evolution/MATRIX.md](docs/evolution/MATRIX.md)
+
+```bash
+uv run arch-run list
+uv run arch-run 01 --message "Write a Python fibonacci function"
+DEEPSEEK_API_KEY=... uv run pytest tests/evolution -m evolution -v
+make demo-stage STAGE=0
+```
+
+### Architectures
 
 | ID | Name | Module |
 |----|------|--------|
@@ -58,13 +65,13 @@ CI: default `pytest` skips `live` and `evolution`. Run evolution in nightly job 
 | 16 | Cellular Automata | `architectures/16_cellular_automata` |
 | 17 | Metacognitive | `architectures/17_metacognitive` |
 
-## Implementing an architecture
+### Implementing an architecture (contributors)
 
 1. Copy `src/agent_arch_evol/architectures/_template/` or edit the numbered folder.
-2. Fill the six-question checklist in `README.md` (problem, state, topology, router, failure modes, when to upgrade).
-3. Implement `build()` and `run()` in `run.py` using Agno primitives directly.
+2. Fill the six-question checklist in the module `README.md`.
+3. Implement `build()` and `run()` in `run.py` using Agno primitives.
 4. Run: `uv run arch-run <id> --message "..."`
-5. Register runnable workflows in `registry.iter_runnable_workflows()` for AgentOS.
+5. Register in `registry.iter_runnable_workflows()` for AgentOS.
 
 ## Optional extras
 
@@ -76,9 +83,9 @@ CI: default `pytest` skips `live` and `evolution`. Run evolution in nightly job 
 
 ## Notes
 
-- Agno 2.6+ uses `from agno.workflow import Workflow, Step, Loop, Router, Parallel` (not `workflow.v2`).
-- Architecture folders use numeric prefixes (`01_reflection`); `run.py` loads sibling modules via `importlib` because Python cannot parse `from .01_reflection import ...`.
-- Stub `run()` raises `NotImplementedError` with a clear message until you implement control flow.
+- Agno 2.6+ uses `from agno.workflow import Workflow, Step, Loop, Router, Parallel`.
+- Architecture folders use numeric prefixes; `run.py` loads siblings via `importlib`.
+- Default `pytest` skips `live` and `evolution`; run evolution in CI/nightly with API key.
 
 ## Environment
 

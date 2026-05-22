@@ -1,114 +1,120 @@
 # my_agent 学习原则
 
-> 逐步执行见 [CURRICULUM.md](./CURRICULUM.md) · 当前 Step 见 [README.md](./README.md)
+> [CURRICULUM.md](./CURRICULUM.md) · [README.md](./README.md) · 代码结构 [#growth](#growth)
+
+## Repo 唯一 goal
+
+在 Cursor Agent 引导下，**你手写** [`DEMO_ConceptsToLearn.md`](../../DEMO_ConceptsToLearn.md) 对应的 Agent 控制流，真正理解 state、topology、loop、router — 而非抄 answer key 或让 Agent 代写。
+
+**词汇 MECE：** capability 名（`single_shot`）→ 你的 `src/my_agent/` 代码；arch-run ID（`00`）→ 毕业后对照，**不进目录名**。
 
 ## 核心原则
 
-> **目标不是「Agent 帮你搭好一个能跑的系统」，而是「你通过手写经历必要的认知摩擦，真正掌握 how to design and build an Agent System from scratch」。**
+> 手写经历认知摩擦，掌握 **how to design and build an Agent System** — 产出的目录名应是 capability（`single_shot`, `react`），不是评测编号（`s00_baseline`）。
 
-| | 你（学习者） | Dev Agent |
-|---|-------------|-----------|
-| **负责** | 所有设计决策、所有代码、所有测试、六个问题 | 导航、概念澄清、Socratic 提问、评审、hint（见 [AGENT.md](./AGENT.md)） |
-| **禁止 Agent 做** | — | 批量生成 stage、替写 core/、替跑 milestone |
-| **毕业** | 能讲清楚「为什么这样设计控制流」 | 确认 trace 满足 MATRIX，而非替你满足 |
-
-**认知摩擦是 feature，不是 bug。**
+| | 你 | Dev Agent |
+|---|-----|-----------|
+| **负责** | 设计、代码、测试、docs/design | 导航、hint（[AGENT.md](./AGENT.md)） |
+| **毕业** | 能讲控制流 | trace 满足 MATRIX |
 
 ## 学习契约
 
-1. **先设计，后代码：** 每 stage 先填六个问题（[`DEMO_ConceptsToLearn.md`](../../DEMO_ConceptsToLearn.md) L35–44）。
-2. **先失败，后看答案：** 至少一次 fixture **失败**后，才允许打开 [`architectures/NN_*`](../agent_arch_evol/architectures/)。
-3. **Hint：** L0 查文档 → L1 概念题 → L2 review ≤20 行 → L3「卡了 X 分钟」伪代码。细则见 [AGENT.md](./AGENT.md)。
-4. **Agent 默认 Ask/Plan** — 除非你说「review 这段」或「hint 不要代码」。
+1. **先设计，后代码** — `docs/design/{capability}.md` 六个问题（**Bootstrap 特例**见下）
+2. **先失败，后看答案** — 打开 `architectures/NN_*` 前须：`docs/reflect/{capability}.md` 已写 + 对应 fixture **至少失败一次**
+3. **Hint** — 见 AGENT.md L0–L3；`next` 不得泄漏 Verify 断言字段名
+4. **代码命名** — 遵循 [#growth](#growth)，禁止 `stages/sNN_*`
+5. **进度** — 仅你更新 README `Current step`（Agent 不得代改）
 
-## 能力栈（6 摩擦点）
+### Bootstrap 特例（Step 005–007）
+
+最小可运行 agent 优先：先写 `agents/single_shot.py`（005），再补 `docs/design/single_shot.md`（006）与 `docs/reflect/single_shot.md`（007）。之后 capability 恢复「先 Design 后 Implement」。
+
+## 能力栈
 
 ```mermaid
 flowchart LR
-  F1[Message] --> F2[Tool回context]
-  F2 --> F3[State]
-  F3 --> F4[Loop停]
-  F4 --> F5[Router]
-  F5 --> F6[失败截断]
+  F1[Message] --> F2[Tool] --> F3[State] --> F4[Loop] --> F5[Router] --> F6[失败截断]
 ```
-
-最终能脱离 Agno，画出任意 architecture 的 State、Topology、Router、Failure modes。
 
 ## 技术路线
 
-| 阶段 | 栈 | 摩擦 |
-|------|-----|------|
-| M0–M4 | openai + pydantic + 纯 Python | message/tool/loop 不能藏框架后 |
-| M5+ | agno.workflow | 须先手写 s04，再对比 Agno |
+| 阶段 | 栈 |
+|------|-----|
+| M0–M4 | openai + pydantic + 纯 Python |
+| M5+ | agno.workflow（须先手写 planning） |
 
-**切 Agno 前：** 能说明「不用 Agno 时 Loop + Router 要哪些 Python 结构」。
+## 代码生长 {#growth}
 
-## 目录结构（目标）
+> **课表 Step 决定何时长什么；本节决定长在哪。** 评测编号（00/01/…）不进 src 树，详细对照见 [CURRICULUM 附录](./CURRICULUM.md#附录capability--evolution)。
+
+- **`core/`** = runtime（LLM、messages、tools、loop、trace）— 永不放 business agent
+- **`agents/`** = 可插拔 agent 实现 — 按 capability 命名
+- **复杂度上去再拆包** — 单文件够用就单文件；pipeline 变长再变 package
+
+| Step | 你新增的结构 | Best practice 理由 |
+|------|-------------|-------------------|
+| 005 | `agents/single_shot.py` | 最小 agent = 一模块一入口；**不要**在 `core/` 放 `run` |
+| 009–013 | `core/messages.py`, `trace.py`, `tools.py` | transport 与 agent 分离 |
+| 014 | `tests/my_agent/conftest.py` | 测试经 fixture/registry，不绑评测编号路径 |
+| 015 | `registry.py` + pyproject | 多 agent dispatch 层 |
+| 018 | `agents/reflection/` 包 + `docs/design/reflection.md` | 多 step pipeline 拆模块；设计文档与代码分离 |
+| 023 | `agents/tool_use.py` | 中等复杂度仍可用单文件 |
+| 028 | `core/loop.py` | ReAct 循环属 runtime |
+| 033 | `agents/planning/` 包 | planner / executor 分文件 |
+| 037+ | 按需 packages | PEV、blackboard 等再拆 |
+
+**Step 005 边界（当前）** — 只建 `agents/single_shot.py`（`run(message: str) -> dict`）。不建 `registry.py`（Step 015）、`agents/reflection/`（Step 018）、`core/run.py`（误路径）。
 
 ```
 src/my_agent/
-  README.md          # 进度（唯一 Current step）
-  PRINCIPLES.md      # 本文件
-  CURRICULUM.md      # 逐步 Do/Verify
-  STAGE_TEMPLATE.md  # Stage 五循环 + test harness
-  AGENT.md           # Agent 约束
-  core/  stages/  notes/
-tests/my_agent/      # Step 014 起
+  core/           # llm, messages, trace, tools, loop
+  agents/         # single_shot.py → reflection/ → …
+  registry.py     # Step 015
+  docs/design/    # 六个问题
+  docs/reflect/   # 反思
+  notes/          # scratch
 ```
 
-## Stage 循环
+## Capability 循环
 
-```mermaid
-flowchart LR
-  Read --> Design --> Implement --> Fail --> Reflect --> Retry --> Pass
-  Pass --> AnswerKey[才看 architectures/NN]
-```
+Capability **016+**（及 Step 037+）均按此模板。每步仍遵守 CURRICULUM：**一步一文件**。
 
-**DoD：** DESIGN（6 问）+ `run()` trace 满足 MATRIX + REFLECT.md
+| 步 | 动作 | 产出 |
+|----|------|------|
+| Read | DEMO + MATRIX + evolution.yaml fixture | 笔记：gap + pass signal |
+| Design | 六个问题 | `docs/design/{capability}.md` |
+| Implement | agent 代码 + 必要 core 增量 | `agents/{capability}.py` 或 `agents/{capability}/` |
+| Verify | pytest mirror evolution | `tests/my_agent/test_{capability}.py` |
+| Reflect | 至少一次失败后 pass | `docs/reflect/{capability}.md` |
 
-**REFLECT 模板（`stages/sNN/REFLECT.md`）：**
+六个问题：[`DEMO_ConceptsToLearn.md`](../../DEMO_ConceptsToLearn.md) L35–44。
 
-```markdown
-## 我新增了什么 state？为什么上一代不够？
-## 拓扑图画（ascii 即可）
-## 我卡住最久的点是什么？
-## 如果重来，我会怎么改设计？
-## Agno/框架 帮了我什么 / 掩盖了什么？（M5+ 填）
-```
+**Reflect 模板** — `docs/reflect/{capability}.md`：state / 拓扑 / 卡住点 / 重来 / Agno（M5+）
 
-Stage 016+ 的 Read/Design/Implement/Verify/Reflect 字段见 [STAGE_TEMPLATE.md](./STAGE_TEMPLATE.md)。
+## Milestone
 
-## Milestone 索引
+| Phase | Capability | Steps |
+|-------|------------|-------|
+| Bootstrap | single_shot | 001–008 |
+| M0 | runtime + registry | 009–015 |
+| M2 | reflection | 016–020 |
+| M3 | tool_use | 021–025 |
+| M4 | react | 026–030 |
+| M5 | planning | 031–036 |
+| M6+ | 见 CURRICULUM 附录 | 037–091 |
+| 综合 | LESSONS | 092–094 |
 
-| Milestone | Stage | 能力 | CURRICULUM Steps |
-|-----------|-------|------|------------------|
-| Bootstrap | s00 | 单次 LLM | 001–008 |
-| M0 Core | — | messages/trace/tools | 009–015 |
-| M2 | s01 Reflection | draft/critique/refined | 016–020 |
-| M3 | s02 Tool Use | tool + result role | 021–025 |
-| M4 | s03 ReAct | loop 终止 | 026–030 |
-| M5 | s04 Planning | 显式 plan | 031–036 |
-| M6+ | s06–s17 | 见 CURRICULUM Stage 索引表 | 037–091 |
-| M12 | 综合 | LESSONS + 决策树 | 092–094 |
+详细 arch-run / fixture 对照：[CURRICULUM 附录](./CURRICULUM.md#附录capability--evolution) · [MATRIX](../../docs/evolution/MATRIX.md)
 
-Pass signal 见 [`docs/evolution/MATRIX.md`](../../docs/evolution/MATRIX.md)。
-
-## 资源（防作弊）
+## 资源
 
 | 资源 | 允许 | 禁止 |
 |------|------|------|
-| DEMO / MATRIX / evolution.yaml | 随时读（yaml 仅 prompt） | 抄断言进实现 |
-| architectures/NN_* | **毕业后** answer key | 实现前打开 |
-| Agent | hint / review / 概念 | 代写、scaffold |
+| DEMO / MATRIX / evolution.yaml | 读 | 抄断言进 agent |
+| architectures/ | Reflect + fixture 失败后 | 实现前 |
+| Agent | hint | 代写 agents/core / 改 README step |
 
 ## 与 Agent 协作
 
-**好的请求：**
-- 「我 s03 loop 只跑 1 次 tool 就停了，这是 trace，哪里错了？」
-- 「PEV verifier 应在 topology 哪？不要代码。」
-- `next` → 只给当前 Step 的 Do + Verify
-
-**避免：**
-- 「帮我实现 M0–M4」「scaffold my_agent」「让测试通过」
-
-Workflow 模板：`.cursor/workflows/my-agent.md`
+- 好：「react loop 只跑 1 次 tool，这是 trace…」、`next`
+- 避免：「实现 M0–M4」「scaffold my_agent」

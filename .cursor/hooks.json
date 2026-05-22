@@ -9,19 +9,21 @@
     "preToolUse": [
       {
         "command": ".cursor/hooks/tutor-guard.sh",
-        "matcher": "Write|StrReplace|Edit",
-        "failClosed": false
+        "matcher": "Write|StrReplace|Edit|Shell",
+        "failClosed": true
       }
     ],
     "beforeReadFile": [
       {
         "command": ".cursor/hooks/tutor-guard.sh",
-        "matcher": "Read"
+        "matcher": "Read",
+        "failClosed": true
       }
     ],
     "subagentStart": [
       {
-        "command": ".cursor/hooks/tutor-guard.sh"
+        "command": ".cursor/hooks/tutor-guard.sh",
+        "failClosed": true
       }
     ]
   }

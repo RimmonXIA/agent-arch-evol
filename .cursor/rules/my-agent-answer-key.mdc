@@ -10,6 +10,6 @@ alwaysApply: false
 
 Graduated only. Before REFLECT + fixture pass: concept hints from DEMO/MATRIX only.
 
-**Never** suggest copying architecture implementations into `src/my_agent/stages/`.
+**Never** suggest copying architecture implementations into `src/my_agent/agents/`.
 
-Learner may use `arch-run NN` for comparison **after** their own attempt (CURRICULUM Step 008+).
+Hooks **deny** Read on this path unless `override tutor`. Learner may use `arch-run NN` for comparison **after** their own attempt (CURRICULUM Step 008+).

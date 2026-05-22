@@ -6,13 +6,12 @@
 
 | 我要… | 打开 |
 |-------|------|
-| 做这一步 | [CURRICULUM.md → Step 005](./CURRICULUM.md#step-005--手写-s00runpy--current) |
-| 理解为什么 | [PRINCIPLES.md](./PRINCIPLES.md) |
-| 问 Agent | 说 `next` · 约束见 [AGENT.md](./AGENT.md) |
+| 做这一步 | [CURRICULUM → Step 005](./CURRICULUM.md#step-005--agentssingle_shotpy--current) |
+| 代码怎么长 / 为什么 | [PRINCIPLES](./PRINCIPLES.md)（含 [#growth](./PRINCIPLES.md#growth)） |
+| 问 Agent | `next` · [AGENT.md](./AGENT.md) |
 
 ## Log
 
-- 2026-05-22: Step 001 done — README created
-- 2026-05-22: Step 002 done — read six questions + MATRIX 00→01
-- 2026-05-22: Step 003 done — s00/s01 topology + state notes
-- 2026-05-22: Step 004 done — first API call works (`core/llm.py`)
+- 2026-05-22: Step 001–004 done
+- 2026-05-22: Layout refactor — capability paths (`agents/single_shot.py`), not `stages/sNN`
+- 2026-05-22: Doc trim — 4-layer MECE (README / PRINCIPLES / CURRICULUM / AGENT)

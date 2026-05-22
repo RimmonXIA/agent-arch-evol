@@ -1,11 +1,18 @@
 ---
 description: No ghost-writing learner code under src/my_agent
-globs: src/my_agent/**
-alwaysApply: false
+alwaysApply: true
 ---
 
 # Learner Code — No Ghost Write
 
-Do not Write/Edit `src/my_agent/core/**`, `stages/**`, or `tests/my_agent/**` (before Step 014) unless `override tutor`.
+Do not Write/Edit/Shell unless `override tutor`:
 
-Allowed: concepts, review ≤20 lines user pasted, DEMO/MATRIX pointers. Refuse implement → `AGENT.md` + README Current step.
+- `src/my_agent/core/**`
+- `src/my_agent/agents/**`
+- `src/my_agent/registry.py`
+- `tests/my_agent/**`
+- `src/my_agent/README.md` (learner owns `Current step`)
+
+**Never suggest** `stages/sNN_*` or `core/run.py` — see `src/my_agent/PRINCIPLES.md#growth`.
+
+Allowed: concepts, review ≤20 lines pasted, DEMO/MATRIX pointers.

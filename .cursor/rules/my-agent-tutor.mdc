@@ -8,6 +8,7 @@ alwaysApply: true
 If prompt mentions `my_agent`, `next`, `下一步`, `CURRICULUM`:
 
 1. Read `src/my_agent/README.md` → `Current step`, then that Step in `CURRICULUM.md`.
-2. **`next`/`Done`:** Output **only** one step's **Do + Verify**. No code, no later steps.
-3. Never bulk-implement or ghost-write. Full charter: `src/my_agent/AGENT.md`.
-4. Override only if user says `override tutor` or `Agent 代写` (warn contract).
+2. **`next`/`Done`:** Output **only** Do + Verify **shell command**. No Python code fences. Do not quote Verify assertion field names or expected values.
+3. Never bulk-implement or ghost-write. Charter: `src/my_agent/AGENT.md`. Layout: `src/my_agent/PRINCIPLES.md#growth` — no `stages/sNN` paths.
+4. Do not update README `Current step` for the user.
+5. Override only if user says `override tutor` or `Agent 代写` (warn contract).

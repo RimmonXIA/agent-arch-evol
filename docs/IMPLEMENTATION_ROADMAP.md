@@ -1,5 +1,8 @@
 # Implementation Roadmap
 
+> **Maintainers only** — not the learner curriculum. If you are learning, follow [`src/my_agent/CURRICULUM.md`](../src/my_agent/CURRICULUM.md).  
+> **Roadmap Phase** ≠ learner `stages/sNN_*` paths (banned under `src/my_agent/`).
+
 Hand-written implementations of 18 control-flow architectures (00–17) on Agno.  
 Conceptual reference: [DEMO_ConceptsToLearn.md](../DEMO_ConceptsToLearn.md).
 
@@ -21,7 +24,7 @@ Evolution test matrix: [evolution/MATRIX.md](evolution/MATRIX.md).
 | `in_progress` | Partial implementation |
 | `complete` | DoD met |
 
-## Stage 0 — Baseline and quality loop
+## Roadmap Phase 0 — Baseline and quality loop
 
 | ID | Arch | Status | evolution_prev |
 |----|------|--------|----------------|
@@ -30,7 +33,7 @@ Evolution test matrix: [evolution/MATRIX.md](evolution/MATRIX.md).
 
 **DoD:** `test_00_vs_01_code_quality` passes.
 
-## Stage 1 — World interaction
+## Roadmap Phase 1 — World interaction
 
 | ID | Arch | Status | evolution_prev |
 |----|------|--------|----------------|
@@ -39,7 +42,7 @@ Evolution test matrix: [evolution/MATRIX.md](evolution/MATRIX.md).
 
 **DoD:** `test_01_vs_02_realtime_data`, `test_02_vs_03_multi_hop_research`.
 
-## Stage 2 — Explicit control flow
+## Roadmap Phase 2 — Explicit control flow
 
 | ID | Arch | Status | evolution_prev |
 |----|------|--------|----------------|
@@ -48,7 +51,7 @@ Evolution test matrix: [evolution/MATRIX.md](evolution/MATRIX.md).
 
 **DoD:** `test_03_vs_04_ordered_steps`, `test_04_vs_06_flaky_tool_recovery`.
 
-## Stage 3 — Multi-agent orchestration
+## Roadmap Phase 3 — Multi-agent orchestration
 
 | ID | Arch | Status | evolution_prev |
 |----|------|--------|----------------|
@@ -59,7 +62,7 @@ Evolution test matrix: [evolution/MATRIX.md](evolution/MATRIX.md).
 
 **DoD:** `test_05_vs_07_dynamic_reorder`, `test_07_vs_11_single_shot_routing`, `test_single_vs_13_conflict_preserved`.
 
-## Stage 4 — Long-term state
+## Roadmap Phase 4 — Long-term state
 
 | ID | Arch | Status | evolution_prev |
 |----|------|--------|----------------|
@@ -68,7 +71,7 @@ Evolution test matrix: [evolution/MATRIX.md](evolution/MATRIX.md).
 
 **DoD:** `test_08_cross_session_preference`, `test_08_vs_12_multi_hop_relation`.
 
-## Stage 5 — Search, simulation, emergence
+## Roadmap Phase 5 — Search, simulation, emergence
 
 | ID | Arch | Status | evolution_prev |
 |----|------|--------|----------------|
@@ -78,7 +81,7 @@ Evolution test matrix: [evolution/MATRIX.md](evolution/MATRIX.md).
 
 **DoD:** `test_04_vs_09_river_crossing`, `test_10_simulation_blocks_bad_trade`; 16 programmatic oracle.
 
-## Stage 6 — Trust boundaries
+## Roadmap Phase 6 — Trust boundaries
 
 | ID | Arch | Status | evolution_prev |
 |----|------|--------|----------------|
@@ -88,7 +91,7 @@ Evolution test matrix: [evolution/MATRIX.md](evolution/MATRIX.md).
 
 **DoD:** `test_14_no_live_side_effect`, `test_01_vs_15_iterative_email`, `test_17_escalates_medical_risk`.
 
-## Stage 7 — Full exhibit
+## Roadmap Phase 7 — Full exhibit
 
 All 00–17 `status=complete`; `make demo-all`; AgentOS lists all runnable components.
 
